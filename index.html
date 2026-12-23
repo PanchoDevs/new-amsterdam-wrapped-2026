@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>New Amsterdam Wrapped 2026</title>
-<meta name="claude:search" content="A year-in-review page for a Vampire: The Masquerade roleplay server, in the style of a yearly wrapped recap. It opens with the year's big numbers and a chart of players online each night, then shows the year's most played characters as passport-style cards with their hours, words spoken, signature habit and two quotes each, and ends with two closing sections: characters who skipped town, including a former Prince, and characters who met true death, marked with a black ribbon. Dark night colours with gold lettering, like a set of travel papers.">
+<meta name="description" content="New Amsterdam Wrapped 2026: the nights, the characters and the villains of the city's year.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--s1:#338ced;--s2:#e76624;--grid:#2a232d;--bg:#120e14;--band:#0b080d;--card:#1d1720;--ink:#efe9ec;--soft:#a89ea6;--rule:#3a313d;--gold:#d4b06a;--blood:#a3122a}
@@ -51,9 +51,7 @@ summary{cursor:pointer;color:var(--soft);padding:10px 0;min-height:44px}
 summary:focus-visible{outline:2px solid var(--s1)}
 .days{max-height:420px;overflow:auto}
 h3{font:700 20px/1.2 Cinzel,serif;margin:28px 0 10px}
-.figs.small b{font-size:clamp(26px,3vw,34px)}
-.note{color:var(--soft);font-size:14px;max-width:80ch;margin:40px 0 56px}
-@media(max-width:1000px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}.figs.small{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:800px){.figs.small{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.top{grid-template-columns:90px minmax(0,1fr)}}
+@media(max-width:1000px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.top{grid-template-columns:90px minmax(0,1fr)}}
 </style></head><body>
 <header><div class="wrap">
 <h1>New Amsterdam Wrapped 2026</h1>
@@ -111,7 +109,6 @@ ${c.quotes.map(q=>`<blockquote>${em(q)}</blockquote>`).join('')}
 ${c.me?line({k:'me',n:c.name,mc:c.mc,t:c.me}):c.it?line({k:'it',t:c.it}):''}${(c.chat||[]).map(line).join('')}
 </article>`};
 document.getElementById('cards').innerHTML=C.filter(c=>!c.dead&&!c.gone&&!c.villain&&!c.special).map(card).join('');
-// Each closing section lists the cards marked for it and hides itself when empty.
 for(const [k,f] of [['dead',c=>c.dead&&!c.villain],['gone',c=>c.gone],['villain',c=>c.villain],['special',c=>c.special]]){const L=C.filter(f);document.getElementById(k).innerHTML=L.map(card).join('');document.getElementById('sec-'+k).hidden=!L.length}
 }
 </script>
